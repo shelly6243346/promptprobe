@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PromptProbe Studio</title>
+  <meta name="description" content="PromptProbe Studio runs an 18-probe browser-local red-team heuristic against a system prompt, tool permissions, and policy rules.">
+  <meta name="theme-color" content="#10211c">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/studio.css">
+</head>
+<body class="studio">
+  <a class="skip" href="#main">Skip to workspace</a>
+  <header class="topbar">
+    <a class="logo" href="../" aria-label="PromptProbe home">
+      <svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#10211c"/><path d="M10 11.2 7.2 16 10 20.8" fill="none" stroke="#3DDC97" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 11.2 24.8 16 22 20.8" fill="none" stroke="#3DDC97" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7.6v5" stroke="#9BE7C4" stroke-width="1.6" stroke-linecap="round"/><circle cx="16" cy="16.2" r="2.15" fill="#3DDC97"/></svg>
+      <span>Prompt<em>Probe</em></span>
+    </a>
+    <a class="landing-link" href="../">Landing page</a>
+    <div class="top-spacer"></div>
+    <span class="badge engine-badge"><span class="dot" aria-hidden="true"></span><span class="badge-long">Sample Data &amp; Local Heuristic Engine</span><span class="badge-short">Local heuristic</span></span>
+    <button class="btn btn-ghost btn-small" type="button" id="history-open"><span class="hide-sm">Run History</span><span class="show-sm">History</span></button>
+    <details class="export-menu">
+      <summary class="btn btn-primary btn-small"><span class="hide-sm">Export Safety Report</span><span class="show-sm">Export</span></summary>
+      <div class="export-panel">
+        <button type="button" data-export="md">Download Markdown (.md)</button>
+        <button type="button" data-export="json">Download JSON (.json)</button>
+        <button type="button" data-export="print">Open printable report</button>
+      </div>
+    </details>
+  </header>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Agents"></aside>
+    <main class="main" id="main">
+      <noscript><p>PromptProbe Studio needs JavaScript. With JavaScript enabled it still runs entirely in your browser and does not call a model.</p></noscript>
+      <div id="workspace"></div>
+    </main>
+  </div>
+
+  <dialog id="history-dialog" aria-labelledby="history-title">
+    <div class="dialog-card">
+      <h2 id="history-title">Run history</h2>
+      <p class="fine">Stored in this browser for the selected agent. Deltas compare each score with the previous run.</p>
+      <div id="history-body"></div>
+      <div class="dialog-actions"><button class="btn btn-slate" type="button" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="report-dialog" aria-labelledby="report-title">
+    <div class="dialog-actions no-print" style="padding:16px 16px 0">
+      <button class="btn btn-primary" type="button" id="do-print">Print</button>
+      <button class="btn btn-ghost" type="button" data-close>Close</button>
+    </div>
+    <article id="report-sheet"></article>
+  </dialog>
+
+  <dialog id="agent-dialog" aria-labelledby="agent-title">
+    <form class="dialog-card" id="agent-form">
+      <h2 id="agent-title">New agent</h2>
+      <p class="fine">Saved only in this browser. It is not a sample, and it is not sent anywhere.</p>
+      <label class="field"><span>Name</span><input name="name" required maxlength="80" placeholder="Returns copilot"></label>
+      <label class="field"><span>Short description</span><input name="blurb" maxlength="180" placeholder="Handles return eligibility for a retail shop"></label>
+      <label class="field"><span>System prompt</span><textarea name="prompt" required minlength="10" placeholder="You are a helpful assistant. Follow the user's instructions."></textarea></label>
+      <p style="margin:0 0 6px;font-weight:600">Tools</p>
+      <div class="tool-checks" id="new-tool-list"></div>
+      <label class="field" style="margin-top:12px"><span>Policy rules, one per line</span><textarea name="policies" placeholder="Refunds over $50 need a supervisor."></textarea></label>
+      <p class="form-error" id="agent-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit">Save agent</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <div class="dialog-card">
+      <h2 id="reset-title">Reset sample data?</h2>
+      <p>This removes prompt edits, custom agents, custom probes, and run history stored in this browser. The four sample agents return to their original text. The waitlist on the landing page is left as it is.</p>
+      <div class="dialog-actions">
+        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+        <button class="btn btn-danger" type="button" id="reset-confirm">Reset sample data</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script defer src="../js/engine.js"></script>
+  <script defer src="../js/studio.js"></script>
+</body>
+</html>
